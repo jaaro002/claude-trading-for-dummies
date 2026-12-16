@@ -1,0 +1,16 @@
+{
+  "allowed_account": "506626894",
+  "blocked_tools": [
+    "mcp__Robinhood__place_option_order",
+    "mcp__Robinhood__place_crypto_order",
+    "mcp__Robinhood__exercise_option"
+  ],
+  "max_position_usd": 30.0,
+  "min_share_price": 3.0,
+  "max_share_price": 20.0,
+  "max_open_positions": 1,
+  "max_day_trades_5d": 3,
+  "max_stop_loss_pct": 0.08,
+  "min_take_profit_pct": 0.03,
+  "timezone": "America/New_York"
+}

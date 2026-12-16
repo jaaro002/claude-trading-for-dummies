@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__Robinhood__(place_.*|exercise_option)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/risk/risk_wall.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

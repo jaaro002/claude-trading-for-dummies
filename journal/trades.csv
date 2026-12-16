@@ -1,0 +1,4 @@
+date,time_et,symbol,side,quantity,price,order_id,note
+2026-12-14,09:30,TQQQ,buy,0.432713,46.22,6b1f0bc3-b0e6-4e54-9db2-3d0824be7196,$20 market buy at open
+2026-12-15,15:39,TQQQ,sell,0.432713,43.8804,6b21a58c-9091-4eff-96a8-80dd0f3359bb,sold to rotate into WT
+2026-12-15,15:39,WT,buy,1,17.67,6b21a59c-1139-4a4f-8bd4-c9082c42f2df,quality-value pick; OCO 19.44/16.79 (6b219417)

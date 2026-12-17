@@ -15,3 +15,7 @@
 - Backtest (2023-09 to 2026-12, 31 names): one-at-a-time with +10%/−5% lost 13%
   with a 54% drawdown; signals beat no-signal entries by only ~0.3% a trade.
   The rules need work before any money is added. See reports/backtest.md.
+
+## 2026-12-17
+- 12:23pm check-in: WT $18.19 (+$0.52, +2.9% on cost; +1.4% today). OCO open,
+  no fills. Cash $8.58, account $26.77. Day 2 of 10. No trade.

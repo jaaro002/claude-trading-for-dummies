@@ -14,10 +14,23 @@ If this file and `limits.json` disagree, the stricter one wins.
 
 ## Approval
 
-- No order is placed without the owner's explicit "yes" in chat for that
-  specific order, or the owner's approval in the Robinhood app.
-- A scheduled check-in may analyse and propose. It never places an order
-  on its own.
+- **Standing authorization (owner, 2026-12-17):** the owner gave the agent
+  autonomy to place orders in the MCP account without asking first, as long as
+  every order follows these rules and passes the risk wall. Scheduled
+  check-ins may buy, sell and set or adjust exits (never widen a stop) on their
+  own, and notify the owner after each trade.
+- Still needs the owner's yes in chat: changing any limit or rule, trading
+  outside the universe or strategy, options, crypto, or any other account.
+- The owner can revoke this at any time by saying so; then every order needs
+  their yes again.
+
+## Kill switch
+
+- If the account value falls to $175 or below (about −20% from the $218
+  starting value on 2026-12-17), create the file `risk/HALT` with the date and
+  reason, commit and push, and notify the owner. While `risk/HALT` exists the
+  risk wall blocks every buy. Sells and protective exits stay allowed.
+- Only the owner can lift it (delete `risk/HALT` at their request).
 
 ## Strategy: quality value with a rebound trigger
 

@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 LIMITS_PATH = ROOT / "risk" / "limits.json"
 JOURNAL_PATH = ROOT / "journal" / "trades.csv"
+HALT_PATH = ROOT / "risk" / "HALT"
 
 EQUITY_ORDER = "mcp__Robinhood__place_equity_order"
 OCO_ORDER = "mcp__Robinhood__place_advanced_order"
@@ -107,7 +108,8 @@ def traded_today(rows: list[dict], today: date, symbol: str, side: str) -> bool:
     )
 
 
-def check(tool: str, args: dict, limits: dict, rows: list[dict], now: datetime) -> list[str]:
+def check(tool: str, args: dict, limits: dict, rows: list[dict], now: datetime,
+          halted: bool = False) -> list[str]:
     problems: list[str] = []
 
     if tool in limits["blocked_tools"]:
@@ -141,6 +143,9 @@ def check(tool: str, args: dict, limits: dict, rows: list[dict], now: datetime) 
                 f"This would be day trade #{used + 1} in 5 business days; "
                 f"the limit is {limits['max_day_trades_5d']}."
             )
+
+    if halted and side == "buy":
+        problems.append("Kill switch is on (risk/HALT exists): no new buys until the owner lifts it.")
 
     if tool == EQUITY_ORDER and side == "buy":
         if args.get("dollar_amount"):
@@ -210,7 +215,7 @@ def main() -> int:
         limits = json.loads(LIMITS_PATH.read_text())
         rows = load_journal(JOURNAL_PATH)
         now = datetime.now(ZoneInfo(limits.get("timezone", "America/New_York")))
-        problems = check(tool, args, limits, rows, now)
+        problems = check(tool, args, limits, rows, now, halted=HALT_PATH.exists())
     except Exception as exc:  # fail closed
         print(f"risk wall error ({exc!r}); blocking to be safe.", file=sys.stderr)
         return 2

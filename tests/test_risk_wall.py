@@ -104,3 +104,13 @@ def test_hook_exit_codes():
     junk = subprocess.run([sys.executable, "-I", script], input="not json",
                           capture_output=True, text=True)
     assert junk.returncode == 2
+
+
+def test_kill_switch_blocks_buys_not_sells():
+    assert rw.check(rw.EQUITY_ORDER, buy(), LIMITS, [], NOW, halted=True)
+    rows = [row("2026-12-15", "WT", "buy", 1, 17.67)]
+    sell = {"account_number": ACCT, "symbol": "WT", "side": "sell", "type": "market", "quantity": "1"}
+    assert rw.check(rw.EQUITY_ORDER, sell, LIMITS, rows, NOW, halted=True) == []
+    oco = {"account_number": ACCT, "symbol": "WT", "side": "sell", "quantity": "1",
+           "take_profit_limit_price": "19.44", "stop_loss_stop_price": "16.79"}
+    assert rw.check(rw.OCO_ORDER, oco, LIMITS, rows, NOW, halted=True) == []

@@ -19,3 +19,12 @@
 ## 2026-12-17
 - 12:23pm check-in: WT $18.19 (+$0.52, +2.9% on cost; +1.4% today). OCO open,
   no fills. Cash $8.58, account $26.77. Day 2 of 10. No trade.
+- Owner added ~$200 ("go crazy"). Limits raised to 5 positions x $60 (RULES.md,
+  limits.json). Signals today (8-20% below 50d, RSI 30-45, above prior high):
+  AG, PBR, VG, HL, PR, KGC, SBSW, FSM, WT. Failed analyst check: HL, SBSW (50% Buy),
+  FSM (no coverage). Picked one or two per group: AG (silver), KGC (gold), PR (oil),
+  VG (LNG). Skipped PBR (second oil name). No earnings in the next 31 days.
+- Bought AG 4 @ 11.1873, KGC 3 @ 18.4986, PR 2 @ 19.3862, VG 4 @ 10.60 ($181.42).
+- OCO exits deferred to tomorrow's open so a same-day trigger can't use day trades.
+- Caution: 4 of 5 positions are commodity producers (metals and energy); this is a
+  commodity rebound bet, not five independent ideas.

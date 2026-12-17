@@ -2,3 +2,7 @@ date,time_et,symbol,side,quantity,price,order_id,note
 2026-12-14,09:30,TQQQ,buy,0.432713,46.22,6b1f0bc3-b0e6-4e54-9db2-3d0824be7196,$20 market buy at open
 2026-12-15,15:39,TQQQ,sell,0.432713,43.8804,6b21a58c-9091-4eff-96a8-80dd0f3359bb,sold to rotate into WT
 2026-12-15,15:39,WT,buy,1,17.67,6b21a59c-1139-4a4f-8bd4-c9082c42f2df,quality-value pick; OCO 19.44/16.79 (6b219417)
+2026-12-17,14:45,AG,buy,4,11.1873,6b243be4-5dfe-4afa-b8e7-278e876c73c4,signal: 19% below 50d, RSI 38; 5/6 Buy, tgt 22.46
+2026-12-17,14:45,KGC,buy,3,18.4986,6b243be5-a383-4701-8786-2ddcdad9e3cb,signal: 11% below 50d, RSI 41; 15/19 Buy, tgt 32.33
+2026-12-17,14:45,PR,buy,2,19.3862,6b243be6-b8d9-415a-bcf8-db62ed27c301,signal: 14% below 50d, RSI 35; 27/29 Buy, tgt 28.00
+2026-12-17,14:45,VG,buy,4,10.60,6b243be7-f7ef-4cbe-899d-264ea1bd0261,signal: 15% below 50d, RSI 36; 14/21 Buy, tgt 17.37

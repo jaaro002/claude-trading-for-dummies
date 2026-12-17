@@ -53,11 +53,14 @@ def test_market_and_dollar_and_fractional_buys_blocked():
 def test_price_range_and_size():
     assert rw.check(rw.EQUITY_ORDER, buy(limit_price="2.50"), LIMITS, [], NOW)
     assert rw.check(rw.EQUITY_ORDER, buy(limit_price="25"), LIMITS, [], NOW)
-    assert rw.check(rw.EQUITY_ORDER, buy(quantity="3", limit_price="15"), LIMITS, [], NOW)
+    assert rw.check(rw.EQUITY_ORDER, buy(quantity="5", limit_price="15"), LIMITS, [], NOW)
 
 
-def test_second_position_blocked():
-    rows = [row("2026-12-15", "WT", "buy", 1, 17.67)]
+def test_position_count_limit():
+    n = LIMITS["max_open_positions"]
+    rows = [row("2026-12-15", f"S{i}", "buy", 1, 10) for i in range(n - 1)]
+    assert rw.check(rw.EQUITY_ORDER, buy(), LIMITS, rows, NOW) == []
+    rows.append(row("2026-12-15", "LAST", "buy", 1, 10))
     assert rw.check(rw.EQUITY_ORDER, buy(), LIMITS, rows, NOW)
 
 

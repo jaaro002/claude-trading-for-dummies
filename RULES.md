@@ -34,7 +34,8 @@ price above the prior day's high (the turn has started).
 
 ## Execution
 
-- One position at a time, whole shares only, bought with a limit order at or
+- Up to 5 positions at once, at most $60 each, spread across sectors
+  (no more than 2 in one commodity group). Whole shares only, bought with a limit order at or
   near the ask, in regular hours.
 - Immediately after the fill, a GTC OCO exit: take profit about +10%, stop
   loss about −5%. No position is held without a stop.

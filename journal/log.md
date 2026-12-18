@@ -40,3 +40,9 @@
   PR 2 TP 21.32 / SL 18.42 (6b254817), VG 4 TP 11.66 / SL 10.07 (6b254838).
   Prices then: AG 11.02, KGC 18.065 (−2.3%, closest to stop at 2.7% above),
   PR 19.455, VG 11.025 (+4%). Every position now has an exit.
+- 12:23pm check-in (autonomous): account $221.91, cash $18.35, no fills, no HALT.
+  WT 18.565 (+$0.90), AG 11.388 (+$0.80), KGC 18.505 (+$0.02), PR 19.665 (+$0.56),
+  VG 11.15 (+$2.20); open P&L +$4.47. All 5 OCO exits open. Slots full: no buys.
+- Owner asked about Moderna (MRNA, $239, +740% YTD). Fails every screen rule
+  (price, P/E, 15% Buy, target 32% below price). Proposed a separate momentum
+  strategy, to be backtested first; waiting for the owner's yes (rule change).

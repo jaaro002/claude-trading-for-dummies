@@ -33,3 +33,10 @@
   VG 10.604 (+$0.02); open P&L +$0.68. WT OCO open. AG/KGC/PR/VG exits wait for
   tomorrow 9:50am (bought today; a same-day trigger would be a day trade).
   5 of 5 slots used, so no new buys. Quiet run: no notification.
+
+## 2026-12-18
+- 9:50am: placed GTC OCO exits (all above their stops at the time):
+  AG 4 TP 12.31 / SL 10.63 (6b2544b7), KGC 3 TP 20.35 / SL 17.57 (6b2545e0),
+  PR 2 TP 21.32 / SL 18.42 (6b254817), VG 4 TP 11.66 / SL 10.07 (6b254838).
+  Prices then: AG 11.02, KGC 18.065 (−2.3%, closest to stop at 2.7% above),
+  PR 19.455, VG 11.025 (+4%). Every position now has an exit.

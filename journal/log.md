@@ -63,3 +63,7 @@
 - 3:23pm check-in (autonomous): account $212.56, cash $8.35, no fills, no HALT.
   WT 17.995 (+$0.33), AG 11.505 (+$1.27), KGC 18.455 (−$0.13), PR 19.985 (+$1.20),
   VG 11.215 (+$2.46); open P&L +$5.12. All 5 OCO exits open; slots full; no trades.
+- Owner said "do what the numbers point to": added the BTC/ETH 50-day trend sleeve
+  ($12.50 per coin, $25 total) to RULES.md, limits.json and the risk wall (17 tests
+  pass), plus tools/crypto_signal.py. Check-ins now run it. Today's signal (Dec 20
+  close): BTC 46,443 vs 59,672 average, ETH 1,542 vs 1,740: both below, no buy.

@@ -57,3 +57,9 @@
 - Cash fell $10 (18.35 -> 8.35) since Friday with no order filled: not a trade.
   Owner confirmed they withdrew the $10 themselves. Positions add
   up ($204.76), so the drop in account value is that $10, not losses.
+- Crypto backtest built at the owner's request (reports/crypto_backtest.md): only
+  the BTC+ETH 50-day trend rule held up; trading every coin did not. Proposed a
+  $25 BTC/ETH sleeve; waiting for the owner's yes. Crypto stays blocked meanwhile.
+- 3:23pm check-in (autonomous): account $212.56, cash $8.35, no fills, no HALT.
+  WT 17.995 (+$0.33), AG 11.505 (+$1.27), KGC 18.455 (−$0.13), PR 19.985 (+$1.20),
+  VG 11.215 (+$2.46); open P&L +$5.12. All 5 OCO exits open; slots full; no trades.

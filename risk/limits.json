@@ -2,7 +2,6 @@
   "allowed_account": "506626894",
   "blocked_tools": [
     "mcp__Robinhood__place_option_order",
-    "mcp__Robinhood__place_crypto_order",
     "mcp__Robinhood__exercise_option"
   ],
   "max_position_usd": 60.0,
@@ -12,5 +11,19 @@
   "max_day_trades_5d": 3,
   "max_stop_loss_pct": 0.08,
   "min_take_profit_pct": 0.03,
-  "timezone": "America/New_York"
+  "timezone": "America/New_York",
+  "crypto": {
+    "allowed_symbols": [
+      "BTC",
+      "ETH"
+    ],
+    "max_total_usd": 25.0,
+    "max_per_coin_usd": 12.5,
+    "allowed_types": [
+      "market",
+      "limit"
+    ],
+    "signal_max_age_hours": 36,
+    "signal_sma_days": 50
+  }
 }

@@ -40,7 +40,7 @@ def test_missing_account_blocked():
 
 
 def test_crypto_and_options_blocked():
-    assert rw.check("mcp__Robinhood__place_crypto_order", {}, LIMITS, [], NOW)
+    assert rw.check("mcp__Robinhood__place_crypto_order", {}, LIMITS, [], NOW)  # no account/symbol
     assert rw.check("mcp__Robinhood__place_option_order", {}, LIMITS, [], NOW)
 
 
@@ -114,3 +114,50 @@ def test_kill_switch_blocks_buys_not_sells():
     oco = {"account_number": ACCT, "symbol": "WT", "side": "sell", "quantity": "1",
            "take_profit_limit_price": "19.44", "stop_loss_stop_price": "16.79"}
     assert rw.check(rw.OCO_ORDER, oco, LIMITS, rows, NOW, halted=True) == []
+
+
+SIG = {"generated_at": "2026-12-16T10:00:00-05:00",
+       "coins": {"BTC": {"above": True}, "ETH": {"above": False}}}
+
+
+def cbuy(**kw):
+    a = {"rhs_account_number": ACCT, "symbol": "BTC", "side": "buy", "type": "market",
+         "dollar_amount": "10"}
+    a.update(kw)
+    return a
+
+
+def test_crypto_buy_passes_only_on_fresh_uptrend_signal():
+    assert rw.check(rw.CRYPTO_ORDER, cbuy(), LIMITS, [], NOW, signal=SIG) == []
+    assert rw.check(rw.CRYPTO_ORDER, cbuy(symbol="ETH-USD"), LIMITS, [], NOW, signal=SIG)
+    assert rw.check(rw.CRYPTO_ORDER, cbuy(), LIMITS, [], NOW, signal=None)
+    stale = dict(SIG, generated_at="2026-12-14T10:00:00-05:00")
+    assert rw.check(rw.CRYPTO_ORDER, cbuy(), LIMITS, [], NOW, signal=stale)
+
+
+def test_crypto_only_btc_eth_and_right_account():
+    assert rw.check(rw.CRYPTO_ORDER, cbuy(symbol="DOGE"), LIMITS, [], NOW, signal=SIG)
+    assert rw.check(rw.CRYPTO_ORDER, cbuy(rhs_account_number="120835897"), LIMITS, [], NOW, signal=SIG)
+    assert rw.check(rw.CRYPTO_ORDER, cbuy(rhs_account_number=None), LIMITS, [], NOW, signal=SIG)
+
+
+def test_crypto_size_caps_and_order_shape():
+    assert rw.check(rw.CRYPTO_ORDER, cbuy(dollar_amount="13"), LIMITS, [], NOW, signal=SIG)
+    held = [row("2026-12-15", "BTC-USD", "buy", "0.0002", 50000)]  # $10 held
+    assert rw.check(rw.CRYPTO_ORDER, cbuy(dollar_amount="3"), LIMITS, held, NOW, signal=SIG)
+    assert rw.check(rw.CRYPTO_ORDER, cbuy(dollar_amount="2"), LIMITS, held, NOW, signal=SIG) == []
+    assert rw.check(rw.CRYPTO_ORDER, cbuy(dollar_amount=None, quantity="0.0001"), LIMITS, [], NOW, signal=SIG)
+    assert rw.check(rw.CRYPTO_ORDER, cbuy(type="stop_limit"), LIMITS, [], NOW, signal=SIG)
+
+
+def test_crypto_sells_allowed_when_halted_or_in_downtrend():
+    held = [row("2026-12-15", "ETH-USD", "buy", "0.005", 2000)]
+    sell = cbuy(symbol="ETH", side="sell", dollar_amount=None, quantity="0.005")
+    assert rw.check(rw.CRYPTO_ORDER, sell, LIMITS, held, NOW, halted=True, signal=None) == []
+    assert rw.check(rw.CRYPTO_ORDER, cbuy(), LIMITS, [], NOW, halted=True, signal=SIG)
+
+
+def test_crypto_does_not_use_a_stock_slot():
+    rows = [row("2026-12-15", s, "buy", 1, 10) for s in ("WT", "AG", "KGC", "PR")]
+    rows.append(row("2026-12-15", "BTC-USD", "buy", "0.0002", 50000))
+    assert rw.check(rw.EQUITY_ORDER, buy(), LIMITS, rows, NOW) == []

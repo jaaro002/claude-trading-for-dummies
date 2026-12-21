@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-21T15:26:07-05:00",
+  "source": "Binance daily closes (USDT), last complete UTC day",
+  "rule": "buy when close > 50-day average, sell when below",
+  "coins": {
+    "BTC": {
+      "as_of": "2026-12-20",
+      "close": 46442.97,
+      "sma50": 59671.95,
+      "above": false
+    },
+    "ETH": {
+      "as_of": "2026-12-20",
+      "close": 1541.58,
+      "sma50": 1739.71,
+      "above": false
+    }
+  }
+}

@@ -23,9 +23,21 @@ ROOT = Path(__file__).resolve().parent.parent
 LIMITS_PATH = ROOT / "risk" / "limits.json"
 JOURNAL_PATH = ROOT / "journal" / "trades.csv"
 HALT_PATH = ROOT / "risk" / "HALT"
+SIGNAL_PATH = ROOT / "risk" / "crypto_signal.json"
 
 EQUITY_ORDER = "mcp__Robinhood__place_equity_order"
 OCO_ORDER = "mcp__Robinhood__place_advanced_order"
+CRYPTO_ORDER = "mcp__Robinhood__place_crypto_order"
+
+
+def is_crypto(symbol: str) -> bool:
+    """Crypto rows in the journal are written as pairs, e.g. BTC-USD."""
+    return symbol.upper().endswith("-USD")
+
+
+def coin(symbol: str) -> str:
+    s = symbol.upper().replace("-", "")
+    return s[:-3] if s.endswith("USD") and len(s) > 3 else s
 
 
 def dec(value) -> Decimal | None:
@@ -108,12 +120,82 @@ def traded_today(rows: list[dict], today: date, symbol: str, side: str) -> bool:
     )
 
 
+def held_cost(rows: list[dict], symbol: str) -> Decimal:
+    """Dollar cost of what is still held in symbol (avg cost x quantity)."""
+    q = holdings(rows).get(symbol.upper(), Decimal(0))
+    c = avg_cost(rows, symbol.upper())
+    return q * c if c is not None else Decimal(0)
+
+
+def check_crypto(args: dict, limits: dict, rows: list[dict], now: datetime,
+                 halted: bool, signal: dict | None) -> list[str]:
+    cfg = limits.get("crypto")
+    if not cfg:
+        return ["Crypto trading is not enabled in limits.json."]
+    problems: list[str] = []
+    account = str(args.get("rhs_account_number") or "")
+    if account != limits["allowed_account"]:
+        problems.append(
+            f"rhs_account_number must be given explicitly and be the MCP account "
+            f"(…{limits['allowed_account'][-4:]}); got '{account or 'none'}'."
+        )
+    c = coin(str(args.get("symbol") or ""))
+    if c not in cfg["allowed_symbols"]:
+        problems.append(f"{c or 'no symbol'} is not allowed; crypto is limited to "
+                        f"{', '.join(cfg['allowed_symbols'])}.")
+        return problems
+    side = str(args.get("side") or "").lower()
+    if side not in ("buy", "sell"):
+        return problems + [f"side must be buy or sell; got '{side}'."]
+    otype = str(args.get("type") or "").lower()
+    if otype not in cfg["allowed_types"]:
+        problems.append(f"Order type '{otype}' is not allowed; use {' or '.join(cfg['allowed_types'])}.")
+    if side == "sell":
+        return problems
+
+    if halted:
+        problems.append("Kill switch is on (risk/HALT exists): no new buys until the owner lifts it.")
+    amount = dec(args.get("dollar_amount"))
+    if args.get("quantity") or amount is None or amount <= 0:
+        problems.append("Crypto buys must be sized with a positive dollar_amount.")
+        amount = Decimal(0)
+    pair = f"{c}-USD"
+    this = held_cost(rows, pair)
+    total = sum((held_cost(rows, f"{s}-USD") for s in cfg["allowed_symbols"]), Decimal(0))
+    if this + amount > Decimal(str(cfg["max_per_coin_usd"])):
+        problems.append(f"{c} would be ${this + amount:.2f}; the per-coin limit is "
+                        f"${cfg['max_per_coin_usd']}.")
+    if total + amount > Decimal(str(cfg["max_total_usd"])):
+        problems.append(f"Crypto would total ${total + amount:.2f}; the limit is "
+                        f"${cfg['max_total_usd']}.")
+
+    # Fresh-signal gate: buy only on a recent signal that says the coin is in an uptrend.
+    if not signal:
+        problems.append("No crypto signal file (risk/crypto_signal.json): run tools/crypto_signal.py.")
+    else:
+        try:
+            made = datetime.fromisoformat(signal["generated_at"])
+            age_h = (now - made).total_seconds() / 3600
+        except (KeyError, ValueError, TypeError):
+            age_h = None
+        if age_h is None or age_h < 0 or age_h > cfg["signal_max_age_hours"]:
+            problems.append(f"Crypto signal is missing a valid time or is older than "
+                            f"{cfg['signal_max_age_hours']}h: refresh it before buying.")
+        entry = (signal.get("coins") or {}).get(c) or {}
+        if entry.get("above") is not True:
+            problems.append(f"{c} is not above its {cfg['signal_sma_days']}-day average in the "
+                            f"latest signal: the rule says no buy.")
+    return problems
+
+
 def check(tool: str, args: dict, limits: dict, rows: list[dict], now: datetime,
-          halted: bool = False) -> list[str]:
+          halted: bool = False, signal: dict | None = None) -> list[str]:
     problems: list[str] = []
 
     if tool in limits["blocked_tools"]:
-        return [f"{tool} is not allowed: this desk trades US stocks only."]
+        return [f"{tool} is not allowed on this desk."]
+    if tool == CRYPTO_ORDER:
+        return check_crypto(args, limits, rows, now, halted, signal)
     if tool not in (EQUITY_ORDER, OCO_ORDER):
         return []
 
@@ -169,7 +251,7 @@ def check(tool: str, args: dict, limits: dict, rows: list[dict], now: datetime,
                     f"Order size ${qty * price:.2f} is over the ${limits['max_position_usd']} "
                     f"per-position limit."
                 )
-        others = [s for s in held if s != symbol]
+        others = [s for s in held if s != symbol and not is_crypto(s)]
         if len(others) >= limits["max_open_positions"]:
             problems.append(
                 f"Already holding {', '.join(sorted(others))}; the limit is "
@@ -215,7 +297,8 @@ def main() -> int:
         limits = json.loads(LIMITS_PATH.read_text())
         rows = load_journal(JOURNAL_PATH)
         now = datetime.now(ZoneInfo(limits.get("timezone", "America/New_York")))
-        problems = check(tool, args, limits, rows, now, halted=HALT_PATH.exists())
+        signal = json.loads(SIGNAL_PATH.read_text()) if SIGNAL_PATH.exists() else None
+        problems = check(tool, args, limits, rows, now, halted=HALT_PATH.exists(), signal=signal)
     except Exception as exc:  # fail closed
         print(f"risk wall error ({exc!r}); blocking to be safe.", file=sys.stderr)
         return 2

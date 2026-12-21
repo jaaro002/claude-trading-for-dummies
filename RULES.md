@@ -9,8 +9,8 @@ If this file and `limits.json` disagree, the stricter one wins.
 
 - Trade only the Robinhood account nicknamed **MCP** (••6894). The main
   account is read-only.
-- US-listed stocks only. No options, no crypto orders, no short selling,
-  no margin use beyond settled cash.
+- US-listed stocks, plus the Bitcoin and Ethereum sleeve below. No options,
+  no other coins, no short selling, no margin use beyond settled cash.
 
 ## Approval
 
@@ -20,7 +20,8 @@ If this file and `limits.json` disagree, the stricter one wins.
   check-ins may buy, sell and set or adjust exits (never widen a stop) on their
   own, and notify the owner after each trade.
 - Still needs the owner's yes in chat: changing any limit or rule, trading
-  outside the universe or strategy, options, crypto, or any other account.
+  outside the universe or strategy, options, coins other than BTC and ETH,
+  or any other account.
 - The owner can revoke this at any time by saying so; then every order needs
   their yes again.
 
@@ -55,6 +56,25 @@ price above the prior day's high (the turn has started).
 - Maximum hold 10 trading days; then propose selling at market.
 - At most 3 day trades in any 5 business days (the pattern-day-trader rule
   for accounts under $25k). The risk wall keeps the count from the journal.
+
+## Crypto sleeve: Bitcoin and Ethereum trend (owner approved 2026-12-21)
+
+Backtest: `reports/crypto_backtest.md`. Of everything tested across Robinhood's
+coins, only this rule held up; trading other coins did not.
+
+- Coins: BTC and ETH only. At most $12.50 in each, $25 in total (cost basis).
+- Signal: `python3 tools/crypto_signal.py` writes `risk/crypto_signal.json`
+  from the last complete UTC day's close. Run it at every check-in.
+- Buy (dollar amount, market or limit) when a coin's close is above its 50-day
+  average and it is not held. Sell all of it when the close is below.
+  Nothing in between: no stops, no guessing, no averaging down.
+- The risk wall blocks crypto buys unless the signal file is under 36 hours
+  old and says the coin is above its average, and blocks any other coin,
+  account, size or order type. Sells are always allowed.
+- Crypto does not count toward the 5 stock positions or the day-trade limit.
+- Journal crypto fills with the pair as the symbol (BTC-USD, ETH-USD).
+- Known gaps: check-ins run on weekdays only, so weekend moves wait until
+  Monday; the backtest result (+33% a year) is flattered, expect less.
 
 ## Journal
 

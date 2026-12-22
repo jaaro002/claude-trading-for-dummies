@@ -6,3 +6,5 @@ date,time_et,symbol,side,quantity,price,order_id,note
 2026-12-17,14:45,KGC,buy,3,18.4986,6b243be5-a383-4701-8786-2ddcdad9e3cb,"signal: 11% below 50d, RSI 41; 15/19 Buy, tgt 32.33"
 2026-12-17,14:45,PR,buy,2,19.3862,6b243be6-b8d9-415a-bcf8-db62ed27c301,"signal: 14% below 50d, RSI 35; 27/29 Buy, tgt 28.00"
 2026-12-17,14:45,VG,buy,4,10.60,6b243be7-f7ef-4cbe-899d-264ea1bd0261,"signal: 15% below 50d, RSI 36; 14/21 Buy, tgt 17.37"
+2026-12-22,10:42,VG,sell,4,11.66,6b254838-266c-4ac2-b2c2-5b2f24683d0b,OCO take profit hit; +$4.24 (+10%)
+2026-12-22,12:25,PBR,buy,3,16.595,6b2ab270-c946-4e69-8dba-ae37480f50d9,"signal: 14.9% below 50d, RSI 44, close above prior high; 12/17 Buy, tgt 20.64"

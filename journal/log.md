@@ -67,3 +67,20 @@
   ($12.50 per coin, $25 total) to RULES.md, limits.json and the risk wall (17 tests
   pass), plus tools/crypto_signal.py. Check-ins now run it. Today's signal (Dec 20
   close): BTC 46,443 vs 59,672 average, ETH 1,542 vs 1,740: both below, no buy.
+
+## 2026-12-22
+- 10:42am: VG take profit filled, 4 @ 11.66 (cost 10.60): +$4.24 (+10%). First
+  full win for the strategy. OCO stop leg cancelled automatically.
+- 12:23pm check-in (autonomous): account $213.08 before the buy, cash $54.99,
+  no HALT. WT 17.565 (−$0.11), AG 11.20 (+$0.05), KGC 18.305 (−$0.58),
+  PR 20.405 (+$2.04); open P&L +$1.40. One free slot.
+- Scan (Robinhood daily bars to Dec 21): 8–20% below 50d with RSI 30–45:
+  GAP, PBR, UMC, HAFN, VG. Only PBR closed above the prior day's high (16.41 vs
+  16.155). Precious metals skipped (AG + KGC fill that group). PBR: 12/17 Buy,
+  mean target 20.64 (+24%), no earnings in 31 days. Second oil name (with PR),
+  within the 2-per-group rule.
+- Bought PBR 3 @ 16.595 ($49.79). OCO (TP 18.25 / SL 15.77) set for tomorrow
+  9:50am so a same-day trigger can't count as a day trade.
+- Crypto signal (Dec 21 close): BTC 45,048 vs 59,006, ETH 1,487 vs 1,724: both
+  below, no crypto buy. No crypto held.
+- Caution: 4 of 5 positions are now commodity producers (silver, gold, two oil).

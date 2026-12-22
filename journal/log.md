@@ -84,3 +84,11 @@
 - Crypto signal (Dec 21 close): BTC 45,048 vs 59,006, ETH 1,487 vs 1,724: both
   below, no crypto buy. No crypto held.
 - Caution: 4 of 5 positions are now commodity producers (silver, gold, two oil).
+
+### 2026-12-22 3:23pm ET check-in
+- No fills since 12:25. Account $213.92, cash $5.20, no HALT. Day trades used: 0.
+- Open P&L about +$2.28: PR +2.25, AG +0.18, PBR +0.14, WT +0.04, KGC −0.33. Realized +$3.23 (VG, TQQQ).
+- PBR OCO is still deferred to 9:50am Dec 23 (one-shot task) so a same-day exit can't count as a day trade. Every other position has its OCO.
+- No free slot (5/5) and no cash, so no scan buys.
+- Crypto: signal refreshed. BTC 45,048 vs SMA50 59,006 and ETH 1,487 vs 1,724, both below average (Dec 21 close). Nothing held, no trade.
+- Market: chips sold off on the House export-control bill (SOXX −5%). Our holdings are mostly commodity names and were little affected.

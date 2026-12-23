@@ -97,3 +97,9 @@
 - GTC OCO sell 3 PBR: take profit 18.25 / stop 15.77. Advanced order id 6b2bdc3f-231a-4b16-a8c7-907e36db60ec (state new).
 - PBR last 16.26. The adjusted previous close (16.16 vs 16.58) suggests PBR went ex-dividend today, so about $0.42/share will be paid as cash rather than lost.
 - All 5 positions now have OCO exits.
+
+### 2026-12-23 12:23pm ET check-in
+- No fills. Account $213.71, cash $5.20, no HALT, 0 day trades. All 5 positions have GTC OCO exits.
+- Open P&L about +$2.04: PR +2.14, KGC +0.21, AG +0.15, WT +0.14, PBR −0.60 (ex-dividend, about $1.26 of dividend still to come). Realized +$3.23.
+- No free slot and no cash, so no scan buys.
+- Crypto (Dec 22 close): BTC 48,034 vs SMA50 58,430 and ETH 1,547 vs 1,710, both below average. Nothing held, no trade.

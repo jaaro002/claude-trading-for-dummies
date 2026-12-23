@@ -92,3 +92,8 @@
 - No free slot (5/5) and no cash, so no scan buys.
 - Crypto: signal refreshed. BTC 45,048 vs SMA50 59,006 and ETH 1,487 vs 1,724, both below average (Dec 21 close). Nothing held, no trade.
 - Market: chips sold off on the House export-control bill (SOXX −5%). Our holdings are mostly commodity names and were little affected.
+
+### 2026-12-23 9:51am ET: PBR exit placed
+- GTC OCO sell 3 PBR: take profit 18.25 / stop 15.77. Advanced order id 6b2bdc3f-231a-4b16-a8c7-907e36db60ec (state new).
+- PBR last 16.26. The adjusted previous close (16.16 vs 16.58) suggests PBR went ex-dividend today, so about $0.42/share will be paid as cash rather than lost.
+- All 5 positions now have OCO exits.

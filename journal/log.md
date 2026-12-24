@@ -115,3 +115,7 @@
 - No free slot and no cash, so no scan buys.
 - Crypto (Dec 23 close): BTC 47,068 vs SMA50 57,822 and ETH 1,526 vs 1,695, both below average. Nothing held, no trade.
 - Next: WT reaches its 10-trading-day limit around Dec 30 and must be sold then if its OCO hasn't filled.
+
+### 2026-12-24 3:23pm ET check-in (market closed at 1pm)
+- No fills. Account $215.88 at the close, cash $5.20, no HALT. All OCO legs remain live.
+- Crypto signal unchanged (Dec 23 close, both below average); no trade. Next session is Fri Dec 26.

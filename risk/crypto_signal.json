@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T12:24:08-05:00",
+  "generated_at": "2026-12-24T15:24:01-05:00",
   "source": "Binance daily closes (USDT), last complete UTC day",
   "rule": "buy when close > 50-day average, sell when below",
   "coins": {

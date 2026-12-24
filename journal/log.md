@@ -108,3 +108,10 @@
 - No fills. Account $214.38, cash $5.20, no HALT, 0 day trades. All 5 positions have OCO exits.
 - Open P&L about +$2.71: PR +2.04, AG +0.87, KGC +0.54, WT +0.19, PBR −0.93 (ex-dividend). Realized +$3.23.
 - No free slot and no cash, so no scan buys. Crypto still below average (Dec 22 close); nothing held, no trade.
+
+### 2026-12-24 12:23pm ET check-in (early close 1pm)
+- No fills. Account $215.97, cash $5.20, no HALT, 0 day trades. All 10 OCO legs confirmed and live.
+- Open P&L about +$4.30: PR +2.70, AG +0.90, KGC +0.75, WT +0.40, PBR −0.45. Realized +$3.23.
+- No free slot and no cash, so no scan buys.
+- Crypto (Dec 23 close): BTC 47,068 vs SMA50 57,822 and ETH 1,526 vs 1,695, both below average. Nothing held, no trade.
+- Next: WT reaches its 10-trading-day limit around Dec 30 and must be sold then if its OCO hasn't filled.

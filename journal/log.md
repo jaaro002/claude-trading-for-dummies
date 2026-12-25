@@ -123,3 +123,7 @@
 ### 2026-12-25 12:23pm ET check-in (Christmas, stock market closed)
 - Account $215.77, cash $5.20, no HALT. No stock trading today; OCOs carry to Fri Dec 26.
 - Crypto (Dec 24 close): BTC 49,213 vs SMA50 57,197 and ETH 1,561 vs 1,678, both still below average but closing the gap. Nothing held, no trade.
+
+### 2026-12-25 3:23pm ET check-in (Christmas, stock market closed)
+- Account $215.77, cash $5.20, no HALT. Crypto signal unchanged (Dec 24 close, both below average); nothing held, no trade.
+- Owner asked about swing-trading Canton Coin (CC). Backtest and filing review done in chat; recommendation: don't. CC is not allowed under RULES.md without the owner's yes, which hasn't been given.

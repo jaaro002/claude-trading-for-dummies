@@ -119,3 +119,7 @@
 ### 2026-12-24 3:23pm ET check-in (market closed at 1pm)
 - No fills. Account $215.88 at the close, cash $5.20, no HALT. All OCO legs remain live.
 - Crypto signal unchanged (Dec 23 close, both below average); no trade. Next session is Fri Dec 26.
+
+### 2026-12-25 12:23pm ET check-in (Christmas, stock market closed)
+- Account $215.77, cash $5.20, no HALT. No stock trading today; OCOs carry to Fri Dec 26.
+- Crypto (Dec 24 close): BTC 49,213 vs SMA50 57,197 and ETH 1,561 vs 1,678, both still below average but closing the gap. Nothing held, no trade.

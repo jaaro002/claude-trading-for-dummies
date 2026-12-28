@@ -127,3 +127,11 @@
 ### 2026-12-25 3:23pm ET check-in (Christmas, stock market closed)
 - Account $215.77, cash $5.20, no HALT. Crypto signal unchanged (Dec 24 close, both below average); nothing held, no trade.
 - Owner asked about swing-trading Canton Coin (CC). Backtest and filing review done in chat; recommendation: don't. CC is not allowed under RULES.md without the owner's yes, which hasn't been given.
+
+### 2026-12-28 12:23pm ET check-in
+- No fills since Dec 24 (no session on Dec 26 per the quotes' previous-close date). Account $214.12, cash $5.20, no HALT, 0 day trades. All OCOs live.
+- Open P&L about +$2.45: PR +2.57, AG +0.27, WT +0.21, KGC −0.13, PBR −0.47. Realized +$3.23.
+- Hold count: WT is on trading day 8 of 10 (bought Dec 15). Its max hold hits Dec 30; sell then if the OCO hasn't filled (cancel the OCO first). The Dec 17 buys are on day 6.
+- No free slot and no cash, so no scan buys.
+- Crypto (Dec 27 close): BTC 49,282 vs SMA50 55,611 and ETH 1,579 vs 1,638 (ETH within 4%). Both below average; nothing held, no trade.
+- Owner's TikTok options ideas (SPX/DELL/COIN Dec 31 calls) reviewed in chat: options are blocked, so pass.

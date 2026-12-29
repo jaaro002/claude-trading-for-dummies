@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-28T15:24:19-05:00",
+  "generated_at": "2026-12-29T12:24:08-05:00",
   "source": "Binance daily closes (USDT), last complete UTC day",
   "rule": "buy when close > 50-day average, sell when below",
   "coins": {
     "BTC": {
-      "as_of": "2026-12-27",
-      "close": 49282.2,
-      "sma50": 55611.34,
+      "as_of": "2026-12-28",
+      "close": 49024.35,
+      "sma50": 55094.8,
       "above": false
     },
     "ETH": {
-      "as_of": "2026-12-27",
-      "close": 1578.97,
-      "sma50": 1638.19,
+      "as_of": "2026-12-28",
+      "close": 1574.69,
+      "sma50": 1627.14,
       "above": false
     }
   }

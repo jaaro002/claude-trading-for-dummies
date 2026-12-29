@@ -146,3 +146,10 @@
 - Open P&L about +$2.23: PR +2.88, PBR +0.42, WT +0.02, AG −0.43, KGC −0.66. Realized +$3.23.
 - WT is on trading day 9 (Dec 25 and 26 closed). Day 10 is Dec 30: cancel its OCO and sell if still held.
 - No free slot and no cash. Crypto (Dec 28 close): BTC 49,024 vs 55,095, ETH 1,575 vs 1,627; both below average, no trade.
+
+### 2026-12-29 3:23pm ET check-in
+- No fills. Account $213.23, cash $5.20, no HALT, 0 day trades. All OCOs live.
+- Open P&L about +$1.55: PR +2.90, PBR +0.36, WT +0.15, AG −0.93, KGC −0.93 (gold and silver weak on a strong dollar and Fed hike talk). Realized +$3.23.
+- WT hits day 10 tomorrow (Dec 30): cancel its OCO and sell at the 12:23 check-in if still held.
+- No free slot and no cash. Crypto unchanged (Dec 28 close, both below average); no trade.
+- Owner asked for a market scan; done in chat (value gaps: BEKE, HBAN, KEY, VG, LYG, TME). Proposed a watchlist and awaiting the owner's yes; no rule change.

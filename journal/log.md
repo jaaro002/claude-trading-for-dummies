@@ -153,3 +153,12 @@
 - WT hits day 10 tomorrow (Dec 30): cancel its OCO and sell at the 12:23 check-in if still held.
 - No free slot and no cash. Crypto unchanged (Dec 28 close, both below average); no trade.
 - Owner asked for a market scan; done in chat (value gaps: BEKE, HBAN, KEY, VG, LYG, TME). Proposed a watchlist and awaiting the owner's yes; no rule change.
+
+### 2026-12-30 12:23pm ET check-in
+- WT hit its 10-trading-day max hold. Cancelled OCO 6b219417 (confirmed cancelled), then sold 1 @ 17.2115 (limit 17.20, filled). Loss −$0.46. Not a day trade (bought Dec 15).
+- Account about $210, cash about $22.41, no HALT, 0 day trades. Remaining OCOs (AG, KGC, PR, PBR) live.
+- Open P&L about −$1.05: PR +2.55, PBR −0.26, AG −1.81, KGC −1.72 (metals still sliding). Realized total +$2.77.
+- Scan for the free slot: 40 stocks pass price, size, volume, 8–20% below the 50-day and RSI 30–45.
+  - After the quality filters (forward P/E ≤15, operating margin ≥10%, ROE ≥10%) and the commodity cap (precious metals and oil already have 2 each), GAP, HBM, KEY and SLM remain.
+  - All four are down on the day, so none is above the prior day's high (no turn yet). No buy; retry next check-in.
+- Crypto (Dec 29 close): BTC 48,075 vs 54,549, ETH 1,538 vs 1,615; both below average, no trade.

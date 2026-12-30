@@ -8,3 +8,4 @@ date,time_et,symbol,side,quantity,price,order_id,note
 2026-12-17,14:45,VG,buy,4,10.60,6b243be7-f7ef-4cbe-899d-264ea1bd0261,"signal: 15% below 50d, RSI 36; 14/21 Buy, tgt 17.37"
 2026-12-22,10:42,VG,sell,4,11.66,6b254838-266c-4ac2-b2c2-5b2f24683d0b,OCO take profit hit; +$4.24 (+10%)
 2026-12-22,12:25,PBR,buy,3,16.595,6b2ab270-c946-4e69-8dba-ae37480f50d9,"signal: 14.9% below 50d, RSI 44, close above prior high; 12/17 Buy, tgt 20.64"
+2026-12-30,12:24,WT,sell,1,17.2115,6b353e60-231a-4c11-829c-8a50a656d565,10-day max hold exit (OCO 6b219417 cancelled first); -0.46

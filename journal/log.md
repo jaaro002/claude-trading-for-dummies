@@ -179,3 +179,9 @@
   - Analyst-support failures: HL (45% Buy, needs ≥60%), FSM (no analyst coverage).
   - Banks and GAP are still falling. No buy.
 - Crypto (Dec 30 close): BTC 50,000 vs 54,073; ETH 1,596 vs 1,606 (0.6% below). Both below average, no trade. Watch ETH next run.
+
+### 2026-12-31 3:23pm ET check-in
+- No fills. Account $210.02, cash $64.93, no HALT, 0 day trades. OCOs on KGC, PR, PBR live.
+- Open P&L about +$1.53: PR +2.57, PBR −0.14, KGC −0.89. Realized +$0.54.
+- 2 free slots: HL and FSM are up but still fail the analyst checks. GAP, KEY, SLM and HBAN are still down on the day. No buy.
+- Crypto unchanged (Dec 30 close, both below average); no trade. Market closed Jan 1; next check-in Jan 4.

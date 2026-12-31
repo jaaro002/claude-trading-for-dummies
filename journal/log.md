@@ -168,3 +168,14 @@
 - Open P&L about −$1.90: PR +2.37, PBR −0.42, KGC −1.84, AG −2.01. AG at 10.685 is about 0.5% above its 10.63 stop. Realized +$2.77.
 - Free slot: candidates GAP, HBM, KEY and SLM are all still down on the day, so none is above the prior day's high. No buy.
 - Crypto unchanged (Dec 29 close, both below average); no trade.
+
+### 2026-12-31 12:23pm ET check-in
+- AG stop-loss filled Dec 30 at 3:55pm: sold 4 @ 10.63, loss −$2.23 (the take-profit leg auto-cancelled). Journaled.
+- Account $209.69, cash $64.93, no HALT, 0 day trades. Open: KGC, PR, PBR, each with a live OCO.
+- Open P&L about +$1.22: PR +2.35, PBR −0.21, KGC −0.92. Realized total +$0.54.
+- Scan for 2 free slots: 27 pass price, size, volume, 50-day gap and RSI.
+  - Names up on the day: HL, FSM, CDE, EQX, CRK, TKC, PSLV, and AG (just stopped out).
+  - Quality failures: CDE and EQX (ROE <10%), CRK (forward P/E 24.7), TKC (no forward P/E, ROE 6%), PSLV (a trust, no fundamentals).
+  - Analyst-support failures: HL (45% Buy, needs ≥60%), FSM (no analyst coverage).
+  - Banks and GAP are still falling. No buy.
+- Crypto (Dec 30 close): BTC 50,000 vs 54,073; ETH 1,596 vs 1,606 (0.6% below). Both below average, no trade. Watch ETH next run.

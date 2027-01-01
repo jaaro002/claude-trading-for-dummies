@@ -51,9 +51,17 @@ def closes(pair, today):
     m = first_month
     while m < today.replace(day=1):  # whole months, from the monthly archive
         blob = get(f"{BASE}/monthly/klines/{pair}/1d/{pair}-1d-{m:%Y-%m}.zip")
+        nxt = (m + timedelta(days=32)).replace(day=1)
         if blob:
             out.update(rows_from_zip(blob))
-        m = (m + timedelta(days=32)).replace(day=1)
+        else:  # monthly archive not published yet (early in a month): use daily files
+            d = m
+            while d < nxt:
+                day_blob = get(f"{BASE}/daily/klines/{pair}/1d/{pair}-1d-{d:%Y-%m-%d}.zip")
+                if day_blob:
+                    out.update(rows_from_zip(day_blob))
+                d += timedelta(days=1)
+        m = nxt
     d = today.replace(day=1)
     while d < today:  # this month, day by day (each file appears the next day)
         if d not in out:

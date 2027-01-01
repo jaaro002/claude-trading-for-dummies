@@ -185,3 +185,9 @@
 - Open P&L about +$1.53: PR +2.57, PBR −0.14, KGC −0.89. Realized +$0.54.
 - 2 free slots: HL and FSM are up but still fail the analyst checks. GAP, KEY, SLM and HBAN are still down on the day. No buy.
 - Crypto unchanged (Dec 30 close, both below average); no trade. Market closed Jan 1; next check-in Jan 4.
+
+### 2027-01-01 12:23pm ET check-in (stock market closed, New Year's Day)
+- Fixed tools/crypto_signal.py: early in a month Binance hasn't published last month's monthly file yet, so the script had no December data and failed on Jan 1. It now falls back to daily files for that month.
+- Signal (Dec 31 close): BTC 49,383 vs 53,580 (below). ETH 1,599.62 vs 1,596.91, above by 0.17%, which is a buy signal.
+- ETH buy preview ($12 market) returned placement_blocked_reason "residency_restriction". The rules say stop on any order-check error, so nothing was placed. Owner notified. Crypto buys can't happen in this account until Robinhood lifts the restriction; this needs the owner to check the Robinhood app.
+- Account $210.63, cash $64.93, no HALT. Stocks: no trading today.

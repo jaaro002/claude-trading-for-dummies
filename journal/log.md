@@ -191,3 +191,7 @@
 - Signal (Dec 31 close): BTC 49,383 vs 53,580 (below). ETH 1,599.62 vs 1,596.91, above by 0.17%, which is a buy signal.
 - ETH buy preview ($12 market) returned placement_blocked_reason "residency_restriction". The rules say stop on any order-check error, so nothing was placed. Owner notified. Crypto buys can't happen in this account until Robinhood lifts the restriction; this needs the owner to check the Robinhood app.
 - Account $210.63, cash $64.93, no HALT. Stocks: no trading today.
+
+### 2027-01-01 3:23pm ET check-in (market closed)
+- ETH is still above its average (Dec 31 close). Re-previewed the $12 buy: still "residency_restriction". Nothing placed, no second notification (owner already told at 12:23).
+- Account $210.63, cash $64.93, no HALT. No stock trading today.
